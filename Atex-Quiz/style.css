@@ -1,0 +1,648 @@
+:root {
+  /* Colors */
+  --blue-principal: #006fff;
+  --roxo-principal: #370199;
+  --azul-principal: #006FFF;
+  --azul-fundo: #3367af;
+  --roxo-claro-01: #a08bd4;
+  --roxo-claro-02: #bbaae1;
+  --roxo-claro-03: #d6ccee;
+  --neutro-400: #adadcc;
+  --neutro-300: #c3c3d9;
+  --neutro-200: #e4e4f2;
+  --neutro-100: #fbfbfc;
+  --neutro-000: #fefeff;
+
+  /* Typography */
+  --font-family-inter: "Inter", sans-serif;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-size-24: 24px;
+  --font-size-18: 18px;
+  --font-size-16: 16px;
+  --font-size-14: 14px;
+  --line-height-1-2: 1.2;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0px;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: var(--font-family-inter);
+  background-color: var(--neutro-100);
+  color: #333;
+}
+
+/* Top bar como container flex */
+.top-bar {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 70px;
+  background-color: var(--azul-principal);
+  z-index: 10000;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px;
+}
+
+/* A logo dentro da top-bar não deve ser fixa */
+.top-bar .quiz-logo {
+  position: static;     /* override do position: fixed */
+  width: auto;
+  height: 42px;         /* ajusta a altura para caber na barra */
+  max-width: none;
+  z-index: 1;
+}
+
+/* Empurra o botão para a direita */
+.logout-form { margin-left: auto; }
+
+/* Botão de sair com estilo próprio (override do botão roxo global) */
+.top-bar .logout-btn {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.6);
+  background: transparent;          /* remove gradiente roxo */
+  background-image: none;           /* segurança extra contra gradiente do global */
+  color: #fff;
+  font-weight: 600;
+  line-height: 1;
+  box-shadow: none;
+  transform: none;
+  opacity: 1;
+}
+
+/* Hover sutil no topo */
+.top-bar .logout-btn:hover {
+  background: rgba(255,255,255,0.15);
+  transform: none;
+  opacity: 1;
+}
+
+/* Em telas pequenas, deixa o botão ocupar o necessário */
+@media (max-width: 480px) {
+  .top-bar .logout-btn {
+    padding: 0 12px;
+    height: 36px;
+    font-size: 14px;
+  }
+}
+
+
+/* Ajusta o cabeçalho para não ficar atrás da barra fixa */
+/* Header principal */
+.quiz-header {
+  position: relative;              /* referência para elementos internos */
+  width: 100%;
+  height: 452px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #f8f8fc 0%, #dbe6fc 100%);
+  color: var(--roxo-principal);
+  font-size: var(--font-size-24);
+  font-weight: var(--font-weight-semibold);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;              /* espaço para a barra fixa */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.quiz-header:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Frase sobre o header */
+.frase {
+  position: absolute;
+  top: 50%;
+  left: 8%;
+  transform: translateY(-50%);
+  max-width: 1000px;
+  width: 28%;
+  height: auto;
+  z-index: 3;
+}
+
+.header-elements {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-width: 1200px;
+}
+
+/* Fundo azul */
+.quiz-fundo {
+  position: absolute;
+  top:25%;
+  bottom: 0;
+  right: 18%;
+  width: 40%;
+  height: auto;
+  z-index: 0;
+}
+
+/* Homem com os livros */
+.quiz-homem {
+  position: absolute;
+  bottom: 0;
+  top:5%;
+  left: 60%;
+  transform: translateX(-50%);
+  height: 95%;
+  width: auto;
+  z-index: 2;
+}
+
+/* Logo da Unifenas */
+.quiz-bola {
+  position: absolute;
+  top: 45%;
+  right: 14%;
+  transform: translateY(-100%);
+  width: 150px;
+  height: auto;
+  z-index: 3;
+}
+
+.quiz-logo {
+  position: fixed; /* mudou de absolute -> fixed */
+  top: 10px;       /* distância do topo */
+  left: 3%;       /* posição horizontal */
+  max-width: 200px;
+  width: 40%;
+  height: auto;
+  z-index: 20000;  /* maior que a barra */
+}
+
+.quiz-ofc {
+  position: absolute;
+  top: 50%;
+  left: 17%;
+  transform: translateY(-50%);
+  max-width: 1000px;
+  width: 25%;
+  height: auto;
+  z-index: 3;
+}
+
+/* Centralizando container do quiz */
+.container {
+  max-width: 1200px;
+  top: 2%;
+  width: 90%;
+  margin: -120px auto 40px auto;
+  background-color: var(--neutro-000);
+  padding: 32px;
+  border-radius: 12px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 2;
+}
+
+/* Form inputs */
+label {
+  font-weight: var(--font-weight-medium);
+  color: #555;
+  font-size: var(--font-size-14);
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* ==============================================
+   Estilos do Formulário (Inputs e Selects)
+   ============================================== */
+
+/* 1. SUBSTITUA SUA REGRA ANTIGA POR ESTA: */
+/* Estilo unificado para inputs e dropdowns */
+input[type="text"],
+input[type="number"],
+select {
+    /* --- Reset da Aparência --- */
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    
+    /* --- Estilos do seu tema --- */
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 16px; /* Melhor que margin-top para espaçamento */
+    border: 1px solid var(--neutro-400);
+    border-radius: 8px;
+    font-size: var(--font-size-16);
+    font-family: var(--font-family-inter);
+    background-color: var(--neutro-000);
+    color: #333;
+    
+    /* --- Transição suave --- */
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* 2. ADICIONE ESTA NOVA REGRA (para a seta do dropdown) */
+select {
+    /* SVG embutido para a seta */
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 0.75rem center;
+    background-repeat: no-repeat;
+    background-size: 1.25em;
+    padding-right: 2.5rem; /* Espaço para a seta não sobrepor o texto */
+}
+
+/* 3. ADICIONE ESTA NOVA REGRA (para o efeito de foco) */
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus {
+    outline: none;
+    border-color: var(--roxo-principal); /* Usa sua cor principal */
+    /* Sombra suave baseada no seu roxo principal (#370199) */
+    box-shadow: 0 0 0 3px rgba(55, 1, 153, 0.2); 
+}
+
+/* 4. ADICIONE ESTA NOVA REGRA (para esconder setas do campo de número) */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.w-qs {
+  width: 140px;
+}
+
+.err {
+  color: #d32f2f;
+  font-size: 0.9rem;
+  margin-top: 6px;
+  display: none;
+}
+
+/* Buttons */
+button {
+  display: inline-flex;
+  height: 45px;
+  padding: 15px 24px;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+  
+  border-radius: 8px;
+  border: 1px solid var(--Cores-Primarias-Roxo-Principal, #370199);
+  background: var(--Gradientes-Gradiente-Roxo, linear-gradient(180deg, #370199 0%, #370199 100%));
+
+  color: #DBE9FC; /* cor do texto */
+  font-family: 'Inter', sans-serif; /* fonte Inter + fallback */
+  font-size: 16px; /* tamanho padrão para botões */
+  font-weight: 500; /* peso intermediário para dar destaque */
+  line-height: 1.2; /* melhora a legibilidade */
+  cursor: pointer; /* mostra a mãozinha */
+  transition: all 0.3s ease; /* animações suaves */
+}
+
+/* Efeito hover opcional */
+button:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+  background-color: #0056b3;
+}
+
+button:disabled {
+  opacity: 0.8;
+  cursor: not-allowed;
+}
+
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #fff;
+  border-right-color: transparent;
+  border-radius: 50%;
+  margin-right: 8px;
+  vertical-align: -2px;
+  animation: spin 0.6s linear infinite;
+}
+
+
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsividade */
+@media (max-width: 1024px) {
+  .quiz-header {
+    height: 380px;
+  }
+  .quiz-logo {
+    left: 5%;
+    width: 35%;
+  }
+  .quiz-ofc {
+    left: 38%;
+    width: 25%;
+  }
+  .quiz-bola {
+    right: 15%;
+    width: 120px;
+  }
+  .quiz-homem {
+    left: 65%;
+    height: 85%;
+  }
+  .quiz-fundo {
+    width: 35%;
+  }
+  .container {
+    margin-top: -100px;
+  }
+}
+
+@media (max-width: 768px) {
+  .quiz-header {
+    height: 300px;
+  }
+  .header-elements {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .quiz-logo {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 200px;
+    max-width: 60%;
+    margin-bottom: 10px;
+  }
+  .quiz-ofc {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 150px;
+    max-width: 50%;
+    margin-bottom: 10px;
+  }
+  .quiz-bola,
+  .quiz-homem,
+  .quiz-fundo {
+    display: none;
+  }
+  .container {
+    margin-top: -80px;
+    padding: 24px;
+  }
+  .row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .w-qs {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .quiz-header {
+    height: 250px;
+  }
+  .quiz-logo {
+    width: 180px;
+  }
+  .quiz-ofc {
+    width: 120px;
+  }
+  .container {
+    margin-top: -60px;
+    padding: 20px;
+  }
+  input[type="text"],
+  input[type="number"] {
+    padding: 10px;
+    font-size: var(--font-size-14);
+  }
+  button {
+    padding: 10px 20px;
+    font-size: var(--font-size-14);
+    width: 100%;
+  }
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+  background: #fff;
+  margin: 5% auto;
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 900px;
+  position: relative;
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #333;
+  cursor: pointer;
+}
+
+#chat-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 9999;
+    font-size: 24px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    transition: transform .2s;
+}
+#chat-btn:hover { transform: scale(1.1); }
+
+#chat-box {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+
+    width: 420px;          /* tamanho padrão desktop */
+    height: 520px;
+
+    max-width: 95vw;       /* nunca passa da tela */
+    max-height: 80vh;
+
+    background: #fff;
+    border-radius: 16px;
+    display: none;
+    flex-direction: column;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    overflow: hidden;
+    z-index: 9999;
+}
+
+@media (max-width: 768px) {
+    #chat-box {
+        width: 95%;
+        height: 80%;
+        right: 10px;
+        bottom: 80px;
+    }
+}
+
+@keyframes fadeIn {
+    from {opacity:0; transform: translateY(10px);}
+    to {opacity:1; transform: translateY(0);}
+}
+
+#chat-header {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: white;
+    padding: 16px 18px;
+    font-size: 16px;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#chat-close {
+    cursor: pointer;
+    font-size: 18px;
+}
+
+#chat-messages {
+    flex: 1;
+    padding: 16px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* scrollbar */
+#chat-messages::-webkit-scrollbar {
+    width: 6px;
+}
+#chat-messages::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 4px;
+}
+
+/* mensagens */
+.msg {
+    padding: 12px 14px;
+    border-radius: 14px;
+    max-width: 75%;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.msg.user {
+    background: #4f46e5;
+    color: white;
+    align-self: flex-end;
+}
+
+.msg.bot {
+    background: #f1f5f9;
+    color: #111;
+    align-self: flex-start;
+}
+
+/* digitando */
+.typing {
+    font-size: 12px;
+    color: #666;
+    font-style: italic;
+}
+
+/* input */
+#chat-input-area {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    border-top: 1px solid #eee;
+    background: #fafafa;
+    gap: 8px;
+}
+
+#chat-input {
+    flex: 1;
+    padding: 16px;
+    border-radius: 13px;
+    border: 1px solid #ddd;
+    font-size: 15px;
+    
+    /* ADIÇÕES PARA CORRIGIR O ALINHAMENTO */
+    margin: 0; /* Remove qualquer margem invisível padrão do navegador */
+    box-sizing: border-box; /* Garante que o padding não "estufe" o input de forma imprevisível */
+    outline: none; /* Remove aquela borda dupla externa (halo) que o navegador coloca quando clicado */
+}
+#chat-input:focus {
+    border-color: #7c3aed;
+}
+
+#chat-input-area button {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #4f46e5;
+    border: none;
+    color: white;
+
+    border-radius: 50%;
+    cursor: pointer;
+
+    padding: 0;
+    margin: 0;
+}

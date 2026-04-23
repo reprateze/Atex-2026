@@ -1,0 +1,24 @@
+:root{
+  --ux-primary:#3b82f6; --ux-success:#16a34a; --ux-danger:#ef4444;
+  --ux-surface:#fff; --ux-muted:#64748b;
+}
+.ux-overlay{ position:fixed; inset:0; background:rgba(0,0,0,.35);
+  display:flex; align-items:center; justify-content:center; z-index:1000; }
+.ux-modal{ width:min(92vw,380px); background:var(--ux-surface); border-radius:16px;
+  padding:22px; box-shadow:0 20px 60px rgba(0,0,0,.25); text-align:center; }
+.ux-title{ font-weight:800; font-size:18px; margin-bottom:8px; }
+.ux-msg{ color:var(--ux-muted); margin-top:6px; }
+
+.ux-spinner{ width:46px; height:46px; border:5px solid #e5e7eb;
+  border-top-color:var(--ux-primary); border-radius:50%; margin:10px auto;
+  animation:uxspin 1s linear infinite; }
+@keyframes uxspin{ to { transform: rotate(360deg); } }
+
+.ux-icon{ width:60px; height:60px; border-radius:50%; display:grid;
+  place-items:center; margin:10px auto; }
+.ux-icon svg{ width:30px; height:30px; fill:currentColor; }
+.ux-icon.ok{ background:#dcfce7; color:var(--ux-success); }
+.ux-icon.x { background:#fee2e2; color:var(--ux-danger); }
+.ux-overlay{ display:none; cursor:pointer; }
+.ux-modal{ cursor:default; }
+.ux-overlay.is-open{ display:flex; }

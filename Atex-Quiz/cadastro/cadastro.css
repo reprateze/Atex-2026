@@ -1,0 +1,194 @@
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    color: #333;
+}
+
+.login-container {
+    background: #fff;
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+}
+
+.login-container input,
+.login-container select {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+    font-family: inherit;
+    box-sizing: border-box;
+    outline: none;
+    color: #333;
+}
+
+/* foco */
+.login-container input:focus,
+.login-container select:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 1px rgba(79,70,229,0.15);
+}
+
+/* placeholder do select ("Selecione o período") mais clarinho */
+.login-container select option[disabled][hidden] {
+    color: #9ca3af;
+}
+
+/* mais espaço nas opções do select */
+.login-container select option {
+    padding: 6px 4px;
+    line-height: 1.8;
+}
+
+/* mobile: aumenta ainda mais o tamanho das opções */
+@media (max-width: 600px) {
+    .login-container select {
+        font-size: 16px;
+        padding: 14px 16px;
+    }
+
+    .login-container select option {
+        line-height: 2;
+    }
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #1e293b;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    font-size: 1rem;
+    outline: none;
+}
+
+input:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 2px rgba(79,70,229,0.2);
+}
+
+button {
+    background: #4f46e5;
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background: #4338ca;
+}
+
+.erro {
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.ok {
+    background: #dcfce7;
+    color: #166534;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.cadastro-link {
+    margin-top: 20px;
+    font-size: 0.9rem;
+}
+
+.cadastro-link a {
+    color: #4f46e5;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* ===== MODAL DE FEEDBACK ===== */
+
+.feedback-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.feedback-backdrop[hidden] {
+    display: none;
+}
+
+.feedback-modal {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 22px 20px 18px;
+    max-width: 320px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 18px 40px rgba(15,23,42,0.25);
+    border-top: 4px solid #4f46e5;
+}
+
+.feedback-modal #feedback-text {
+    margin-bottom: 16px;
+    font-size: 14px;
+    color: #0f172a;
+}
+
+/* estados */
+.feedback-modal.loading {
+    border-top-color: #3b82f6;
+}
+
+.feedback-modal.success {
+    border-top-color: #22c55e;
+}
+
+.feedback-modal.error {
+    border-top-color: #ef4444;
+}
+
+.feedback-modal button {
+    background: #4f46e5;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.feedback-modal button:hover {
+    background: #4338ca;
+}

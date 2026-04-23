@@ -1,0 +1,61 @@
+/* components/header.css */
+:root{
+  --header-bg: #1163ff;
+  --header-border: rgba(0,0,0,.10);
+  --text-on-header: #fff;
+}
+
+.app-main-header{
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 18px;
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--header-border);
+  z-index: 999;
+}
+
+.app-header__logo-link{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+.app-header__logo{
+  height: 32px;
+  width: auto;
+  display: block;
+}
+
+.app-header__right{
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.app-header__hello{
+  color: var(--text-on-header);
+  font-weight: 600;
+}
+
+.app-header__logout-form{ margin: 0; }
+
+.app-header__logout-btn{
+  background: transparent;
+  color: var(--text-on-header);
+  border: 1px solid rgba(255,255,255,.7);
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s, transform .05s;
+}
+.app-header__logout-btn:hover{ background: rgba(255,255,255,.12); }
+.app-header__logout-btn:active{ transform: scale(.98); }
+
+/* Spacer para evitar mexer no padding do body nas páginas */
+.app-header-spacer{ height: 96px; }
